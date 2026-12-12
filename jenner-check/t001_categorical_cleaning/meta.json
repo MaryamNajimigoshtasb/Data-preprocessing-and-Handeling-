@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_categorical_cleaning",
+  "source_file": "FinalProject_Program.sas",
+  "source_blob_sha": "d73bd175a4a6def0fa303ffd95bd9e1e2570e955",
+  "source_commit": "0b7e8ce4b01028a2fb04377d0d78ee17a367d60a",
+  "notes": "Categorical cleaning section (frequency tables, missing-value replacement, room_type correction, datasets rename), lines 154-230. Input: a 30-row stand-in for clean.Projectsample built in autoexec.sas; the PROC IMPORT of the xlsx is not part of the bundle."
+}

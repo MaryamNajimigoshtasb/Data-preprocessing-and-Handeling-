@@ -1,0 +1,14 @@
+                                         Using PROC SGPLOT to Create a Box Plot                                        1
+                                                                                 14:47 Saturday, December 12, 2026
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : price
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           30     234.1000000     353.7626664      35.0000000    1500.0000000
+                           ------------------------------------------------------------------
+
+Possible Outlier for id 3 Value of price is 1500
+Possible Outlier for id 20 Value of price is 1500

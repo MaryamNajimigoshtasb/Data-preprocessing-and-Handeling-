@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_numeric_imputation",
+  "source_file": "FinalProject_Program.sas",
+  "source_blob_sha": "d73bd175a4a6def0fa303ffd95bd9e1e2570e955",
+  "source_commit": "0b7e8ce4b01028a2fb04377d0d78ee17a367d60a",
+  "notes": "Host id imputation, last_review mode fill and reviews_per_month median fill with PROC MEANS checks (lines 238-257, 274-291, 311-328). Input: 30-row stand-in dataset in autoexec.sas."
+}

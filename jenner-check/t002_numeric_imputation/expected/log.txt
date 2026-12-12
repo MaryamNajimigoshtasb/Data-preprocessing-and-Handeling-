@@ -1,0 +1,155 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the CLEAN library, kept in WORK for this run */
+5          libname clean "%sysfunc(pathname(work))";
+NOTE: Library CLEAN assigned path=/tmp/work/r_bd7517900b1648188dd668b70fa5b87b/work/007ef367-213a-4b43-9164-c7f6567c18c7.
+6
+7          /* small stand-in for the Airbnb sample that the script reads from clean.Projectsample */
+8          data clean.Projectsample;
+9            infile datalines;
+10           length name $ 20 host_name $ 12 neighbourhood_group $ 14 neighbourhood $ 14 room_type $ 24;
+11           input id host_id name $ host_name $ neighbourhood_group $ neighbourhood $ room_type $
+12                 latitude longitude price minimum_nights number_of_reviews last_review
+13                 reviews_per_month calculated_host_listings_count availability_365;
+14           array c[*] name host_name neighbourhood_group neighbourhood room_type;
+15           do k=1 to dim(c);
+16             c[k]=translate(c[k],' ','_');
+17             if c[k]='.' then c[k]=' ';
+18           end;
+19           drop k;
+20           format last_review date9.;
+21         datalines;
+52         ;
+53         run;
+
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55
+56         title2 'checking for missing , invalid value, Extreme Values and errors';
+57         Title3 'Checking for Missing values';
+58         proc means data=clean.projectsample nmiss n ;
+59         var _numeric_;
+60         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         title4' Host Id has missing values we try put random id for them as we dont want remove the records just becuase the ids are missing';
+63         title5' as the host id or host name is not important in this analysis we put random id numbers for them';
+64         data clean.projectsample;
+65         set clean.Projectsample;
+66         array host[*] host_id;
+67         do i=1 to dim(host);
+68         b=round(1000*ranuni(123)+100);
+69         if missing(host[i]) then host[i]=b;
+70         end;
+71         drop i b;
+72         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+73         proc means data=clean.projectsample nmiss n ;
+74         var _numeric_;
+75         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         data clean.projectsample;
+78         set clean.Projectsample;
+79
+80         i='23jun2019'd;
+81         if missing(Last_review) then Last_review=i;
+82         format i mmddyy10.;
+83         drop i;
+84         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+85
+86         proc means data=clean.projectsample nmiss;
+87         var _numeric_;
+88         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         title9 ' updating created drived variable';
+91         data clean.Projectsample;
+92         set clean.Projectsample;
+93         Year= year(last_review);
+94         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+95
+96         title1' data are highly right skewed';
+97         proc means data=clean.Projectsample  min max mean median nmiss ;
+98         var reviews_per_month;
+99         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        title2' replace with median as it is right skewed';
+102        %let median=0.71;
+103        data clean.projectsample;
+104        set clean.Projectsample;
+105        if missing(reviews_per_month) then reviews_per_month=&median;
+106        run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+107        proc means data=clean.Projectsample  min max mean median nmiss ;
+108        var reviews_per_month;
+109        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111        proc means data=clean.projectsample nmiss;
+112        var _numeric_;
+113        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114

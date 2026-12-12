@@ -1,0 +1,208 @@
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        neighbourhood_group    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        Bronx                         4       13.33             4        13.33
+                        Brooklyn                      8       26.67            12        40.00
+                        Manhattan                     9       30.00            21        70.00
+                        Queens                        5       16.67            26        86.67
+                        Staten Island                 4       13.33            30       100.00
+
+                                                                      Cumulative    Cumulative
+                          room_type          Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          Entire home/apt          10       33.33            10        33.33
+                          Private room             10       33.33            20        66.67
+                          Shared room              10       33.33            30       100.00
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     2
+
+                                                   The FREQ Procedure
+
+                                       Table of room_type by neighbourhood_group
+
+                          room_type       neighbourhood_group
+
+                          Frequency      |
+                          Percent        |
+                          Row Pct        |
+                          Col Pct        |Bronx   |Brooklyn|Manhatta|Queens  |Staten I|  Total
+                                         |        |        |n       |        |sland   |
+                          ---------------+--------+--------+--------+--------+--------+
+                          Entire home/apt|      2 |      3 |      2 |      2 |      1 |     10
+                                         |   6.67 |  10.00 |   6.67 |   6.67 |   3.33 |  33.33
+                                         |  20.00 |  30.00 |  20.00 |  20.00 |  10.00 |
+                                         |  50.00 |  37.50 |  22.22 |  40.00 |  25.00 |
+                          ---------------+--------+--------+--------+--------+--------+
+                          Private room   |      1 |      3 |      3 |      1 |      2 |     10
+                                         |   3.33 |  10.00 |  10.00 |   3.33 |   6.67 |  33.33
+                                         |  10.00 |  30.00 |  30.00 |  10.00 |  20.00 |
+                                         |  25.00 |  37.50 |  33.33 |  20.00 |  50.00 |
+                          ---------------+--------+--------+--------+--------+--------+
+                          Shared room    |      1 |      2 |      4 |      2 |      1 |     10
+                                         |   3.33 |   6.67 |  13.33 |   6.67 |   3.33 |  33.33
+                                         |  10.00 |  20.00 |  40.00 |  20.00 |  10.00 |
+                                         |  25.00 |  25.00 |  44.44 |  40.00 |  25.00 |
+                          ---------------+--------+--------+--------+--------+--------+
+                          Total                 4        8        9        5        4       30
+                                            13.33    26.67    30.00    16.67    13.33   100.00
+
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     3
+
+                                                   The FREQ Procedure
+
+                                               name             Frequency
+                                               --------------------------
+                                                                       3
+                                               Cozy place 1            1
+                                               Cozy place 10           1
+                                               Cozy place 11           1
+                                               Cozy place 12           1
+                                               Cozy place 13           1
+                                               Cozy place 14           1
+                                               Cozy place 15           1
+                                               Cozy place 16           1
+                                               Cozy place 17           1
+                                               Cozy place 19           1
+                                               Cozy place 2            1
+                                               Cozy place 20           1
+                                               Cozy place 21           1
+                                               Cozy place 22           1
+                                               Cozy place 23           1
+                                               Cozy place 24           1
+                                               Cozy place 25           1
+                                               Cozy place 26           1
+                                               Cozy place 28           1
+                                               Cozy place 29           1
+                                               Cozy place 3            1
+                                               Cozy place 30           1
+                                               Cozy place 4            1
+                                               Cozy place 5            1
+                                               Cozy place 6            1
+                                               Cozy place 7            1
+                                               Cozy place 8            1
+
+                                                 host_name    Frequency
+                                                 ----------------------
+                                                                     3
+                                                 Host0               2
+                                                 Host1               3
+                                                 Host10              2
+                                                 Host2               2
+                                                 Host3               3
+                                                 Host4               3
+                                                 Host5               2
+                                                 Host6               3
+                                                 Host7               3
+                                                 Host8               2
+                                                 Host9               2
+
+                                            neighbourhood_group    Frequency
+                                            --------------------------------
+                                            Bronx                         4
+                                            Brooklyn                      8
+                                            Manhattan                     9
+                                            Queens                        5
+                                            Staten Island                 4
+
+                                               neighbourhood    Frequency
+                                               --------------------------
+                                               Astoria                 5
+                                               Bushwick                4
+                                               Harlem                  5
+                                               Midtown                 4
+                                               Mott Haven              4
+                                               St. George              4
+                                               Williamsburg            4
+
+                                              room_type          Frequency
+                                              ----------------------------
+                                              Entire home/apt          10
+                                              Private room             10
+                                              Shared room              10
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     4
+
+                                                            host_
+                                                     Obs    name
+
+                                                       8    Unknown
+                                                      16    Unknown
+                                                      24    Unknown
+
+                                                         N = 3
+
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     5
+
+                                                  Obs    name
+
+                                                    9    Not Available
+                                                   18    Not Available
+                                                   27    Not Available
+
+                                                         N = 3
+
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     6
+
+                                                           last_
+                                                Obs       review    Year
+
+                                                  1    07MAR2008    2008
+                                                  2    24MAY2008    2008
+                                                  3    13JUN2011    2011
+                                                  4            .       .
+                                                  5    05MAR2011    2011
+                                                  6    24JAN2009    2009
+                                                  7    21APR2009    2009
+                                                  8            .       .
+                                                  9    27AUG2010    2010
+                                                 10    16NOV2009    2009
+
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            last_review    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            01FEB2011             1        4.35             1         4.35
+                            03APR2009             1        4.35             2         8.70
+                            03NOV2009             1        4.35             3        13.04
+                            05MAR2011             1        4.35             4        17.39
+                            06JUN2010             1        4.35             5        21.74
+                            07MAR2008             1        4.35             6        26.09
+                            11APR2008             1        4.35             7        30.43
+                            13DEC2010             1        4.35             8        34.78
+                            13JUN2011             1        4.35             9        39.13
+                            16AUG2010             1        4.35            10        43.48
+                            16JAN2008             1        4.35            11        47.83
+                            16NOV2009             1        4.35            12        52.17
+                            17JAN2010             1        4.35            13        56.52
+                            18JAN2011             1        4.35            14        60.87
+                            21APR2009             1        4.35            15        65.22
+                            21JUN2011             1        4.35            16        69.57
+                            24JAN2009             1        4.35            17        73.91
+                            24JUN2009             1        4.35            18        78.26
+                            24MAY2008             1        4.35            19        82.61
+                            27AUG2010             1        4.35            20        86.96
+                            29MAR2008             1        4.35            21        91.30
+                            29NOV2008             1        4.35            22        95.65
+                            30JAN2009             1        4.35            23       100.00
+
+                                                 Frequency Missing = 7
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     8
+
+                                             Obs    room_type          Year
+
+                                               3    Entire home/apt    2011
+                                               6    Entire home/apt    2009
+                                               9    Entire home/apt    2010
+                                              12    Entire home/apt       .
+                                              15    Entire home/apt    2010
+                                              18    Entire home/apt    2011
+                                              21    Entire home/apt    2011
+                                              24    Entire home/apt       .
+                                              27    Entire home/apt    2009
+                                              30    Entire home/apt    2008
+

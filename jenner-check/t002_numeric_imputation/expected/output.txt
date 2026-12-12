@@ -1,0 +1,111 @@
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     1
+                            checking for missing , invalid value, Extreme Values and errors
+                                              Checking for Missing values
+
+                                                  The MEANS Procedure
+
+                                     Variable                          N Miss     N
+                                     ----------------------------------------------
+                                     id                                     0    30
+                                     host_id                                5    25
+                                     latitude                               0    30
+                                     longitude                              0    30
+                                     price                                  0    30
+                                     minimum_nights                         0    30
+                                     number_of_reviews                      0    30
+                                     last_review                            7    23
+                                     reviews_per_month                      6    24
+                                     calculated_host_listings_count         0    30
+                                     availability_365                       0    30
+                                     ----------------------------------------------
+
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     2
+                            checking for missing , invalid value, Extreme Values and errors
+                                              Checking for Missing values
+ Host Id has missing values we try put random id for them as we dont want remove the records just becuase the ids are missing
+             as the host id or host name is not important in this analysis we put random id numbers for them
+
+                                                  The MEANS Procedure
+
+                                     Variable                          N Miss     N
+                                     ----------------------------------------------
+                                     id                                     0    30
+                                     host_id                                0    30
+                                     latitude                               0    30
+                                     longitude                              0    30
+                                     price                                  0    30
+                                     minimum_nights                         0    30
+                                     number_of_reviews                      0    30
+                                     last_review                            7    23
+                                     reviews_per_month                      6    24
+                                     calculated_host_listings_count         0    30
+                                     availability_365                       0    30
+                                     ----------------------------------------------
+
+                                                   The Jenner System             14:47 Saturday, December 12, 2026     3
+                            checking for missing , invalid value, Extreme Values and errors
+                                              Checking for Missing values
+ Host Id has missing values we try put random id for them as we dont want remove the records just becuase the ids are missing
+             as the host id or host name is not important in this analysis we put random id numbers for them
+
+                                                  The MEANS Procedure
+
+                                        Variable                          N Miss
+                                        ----------------------------------------
+                                        id                                     0
+                                        host_id                                0
+                                        latitude                               0
+                                        longitude                              0
+                                        price                                  0
+                                        minimum_nights                         0
+                                        number_of_reviews                      0
+                                        last_review                            0
+                                        reviews_per_month                      6
+                                        calculated_host_listings_count         0
+                                        availability_365                       0
+                                        ----------------------------------------
+
+                                              data are highly right skewed       14:47 Saturday, December 12, 2026     4
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : reviews_per_month
+
+                              Minimum         Maximum            Mean          Median    N Miss
+                         ----------------------------------------------------------------------
+                            0.3700000       3.9000000       2.0545833       1.9850000         6
+                         ----------------------------------------------------------------------
+
+                                              data are highly right skewed       14:47 Saturday, December 12, 2026     5
+                                        replace with median as it is right skewed
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : reviews_per_month
+
+                              Minimum         Maximum            Mean          Median    N Miss
+                         ----------------------------------------------------------------------
+                            0.3700000       3.9000000       1.7856667       1.8150000         0
+                         ----------------------------------------------------------------------
+
+                                              data are highly right skewed       14:47 Saturday, December 12, 2026     6
+                                        replace with median as it is right skewed
+
+                                                  The MEANS Procedure
+
+                                        Variable                          N Miss
+                                        ----------------------------------------
+                                        id                                     0
+                                        host_id                                0
+                                        latitude                               0
+                                        longitude                              0
+                                        price                                  0
+                                        minimum_nights                         0
+                                        number_of_reviews                      0
+                                        last_review                            0
+                                        reviews_per_month                      0
+                                        calculated_host_listings_count         0
+                                        availability_365                       0
+                                        Year                                   0
+                                        ----------------------------------------
+
