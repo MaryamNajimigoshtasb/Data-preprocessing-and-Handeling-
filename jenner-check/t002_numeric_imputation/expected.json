@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-12T14:47:48.900043Z",
+  "_captured_run_id": "r_bd7517900b1648188dd668b70fa5b87b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.",
+    "NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 17 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

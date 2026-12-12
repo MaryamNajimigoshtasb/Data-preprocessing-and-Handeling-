@@ -1,0 +1,91 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the CLEAN library, kept in WORK for this run */
+5          libname clean "%sysfunc(pathname(work))";
+NOTE: Library CLEAN assigned path=/tmp/work/r_14cd1dba421743c9b36ae5e617fea486/work/4960c537-5518-4e7f-814b-e96450e45340.
+6
+7          /* small stand-in for the Airbnb sample that the script reads from clean.Projectsample */
+8          data clean.Projectsample;
+9            infile datalines;
+10           length name $ 20 host_name $ 12 neighbourhood_group $ 14 neighbourhood $ 14 room_type $ 24;
+11           input id host_id name $ host_name $ neighbourhood_group $ neighbourhood $ room_type $
+12                 latitude longitude price minimum_nights number_of_reviews last_review
+13                 reviews_per_month calculated_host_listings_count availability_365;
+14           array c[*] name host_name neighbourhood_group neighbourhood room_type;
+15           do k=1 to dim(c);
+16             c[k]=translate(c[k],' ','_');
+17             if c[k]='.' then c[k]=' ';
+18           end;
+19           drop k;
+20           format last_review date9.;
+21         datalines;
+52         ;
+53         run;
+
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55
+56         title "Using PROC SGPLOT to Create a Box Plot";
+57         proc sgplot data=clean.projectsample(keep=id price);
+58            hbox price ;
+59         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.13 seconds
+      
+
+60         proc means data= clean.projectsample;
+61         var price;
+62         output out=price_range Q1= Q3=   QRange= / autoname;
+63         run;
+NOTE: The data set WORK.PRICE_RANGE has 1 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         data clean.price_outliers;
+66            file print;
+67            set Clean.projectsample (keep=id price);
+68            if _n_ = 1 then set price_range;
+69            if price le price_Q1 - 1.5*price_QRange and not missing(price) or
+70               price ge price_Q3 + 1.5*price_QRange then
+71               put "Possible Outlier for id " id "Value of price is " price;
+72         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: There were 1 observations read from the data set WORK.PRICE_RANGE.
+NOTE: The data set CLEAN.PRICE_OUTLIERS has 30 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+73         *this showing us upper bound is 1050;
+74         data clean.projectsapmle_price;
+75         set Clean.projectsample;
+76         if _n_=1 then set clean.price_outliers;
+77         if price ge price_Q1 - 1.5*price_QRange  and
+78               price le price_Q3 + 1.5*price_QRange;
+79               price_log= log(price);
+80         price_root= (price+2)**.25;
+81         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: There were 1 observations read from the data set CLEAN.PRICE_OUTLIERS.
+NOTE: The data set CLEAN.PROJECTSAPMLE_PRICE has 28 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+82

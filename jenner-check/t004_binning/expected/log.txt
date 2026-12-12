@@ -1,0 +1,105 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the CLEAN library, kept in WORK for this run */
+5          libname clean "%sysfunc(pathname(work))";
+NOTE: Library CLEAN assigned path=/tmp/work/r_e4f18ab7126b43bd8f2f99bb2df6c73a/work/1b7a9d66-0579-40ad-b1b7-f4505ed2b2e6.
+6
+7          /* small stand-in for the Airbnb sample that the script reads from clean.Projectsample */
+8          data clean.Projectsample;
+9            infile datalines;
+10           length name $ 20 host_name $ 12 neighbourhood_group $ 14 neighbourhood $ 14 room_type $ 24;
+11           input id host_id name $ host_name $ neighbourhood_group $ neighbourhood $ room_type $
+12                 latitude longitude price minimum_nights number_of_reviews last_review
+13                 reviews_per_month calculated_host_listings_count availability_365;
+14           array c[*] name host_name neighbourhood_group neighbourhood room_type;
+15           do k=1 to dim(c);
+16             c[k]=translate(c[k],' ','_');
+17             if c[k]='.' then c[k]=' ';
+18           end;
+19           drop k;
+20           format last_review date9.;
+21         datalines;
+52         ;
+53         run;
+
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55
+56         Title 'Custome Bining';
+57         data clean.projectsample5;
+58              set clean.projectsample;
+59              format reviews_per_month_bin2 $15.;
+60
+61              if  reviews_per_month gt .5 and reviews_per_month lt .8  then reviews_per_month_bin2= '1';
+62              else if reviews_per_month <1 then reviews_per_month_bin2 = '2';
+63              else if reviews_per_month<2.5 then reviews_per_month_bin2= '3';
+64              else                  reviews_per_month_bin2 = '4' ;
+65
+66         run;
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      6 at 61:56   6 at 62:32
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE5 has 30 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+67         proc sgplot data=clean.projectsample5;
+68         vbar reviews_per_month_bin2;
+69         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.12 seconds
+      
+
+70
+71         Title 'new data set';
+72         data clean.projectsample;
+73              set clean.projectsample(where=(reviews_per_month gt .5));
+74              format reviews_per_month_bin2 $15.;
+75
+76              if  reviews_per_month gt .5 and reviews_per_month lt .8  then reviews_per_month_bin2= '1';
+77              else if reviews_per_month <1 then reviews_per_month_bin2 = '2';
+78              else if reviews_per_month<2.5 then reviews_per_month_bin2= '3';
+79              else                  reviews_per_month_bin2 = '4' ;
+80
+81         run;
+
+NOTE: There were 21 observations read from the data set CLEAN.PROJECTSAMPLE.
+      WHERE reviews_per_month>0.5;
+NOTE: The data set CLEAN.PROJECTSAMPLE has 21 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+82
+83          data clean.projectsample;
+84              set clean.projectsample;
+85              format cal_host_list_count_bin $15.;
+86              if calculated_host_listings_count <2 then cal_host_list_count_bin = '1';
+87               else  if  calculated_host_listings_count ge 2 and calculated_host_listings_count le 14  then cal_host_list_count_bin= '2';
+88              else                  cal_host_list_count_bin = '3' ;
+89
+90         run;
+
+NOTE: There were 21 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE has 21 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+91

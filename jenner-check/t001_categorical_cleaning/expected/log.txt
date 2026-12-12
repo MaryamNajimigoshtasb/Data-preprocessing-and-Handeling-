@@ -1,0 +1,244 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the CLEAN library, kept in WORK for this run */
+5          libname clean "%sysfunc(pathname(work))";
+NOTE: Library CLEAN assigned path=/tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e.
+6
+7          /* small stand-in for the Airbnb sample that the script reads from clean.Projectsample */
+8          data clean.Projectsample;
+9            infile datalines;
+10           length name $ 20 host_name $ 12 neighbourhood_group $ 14 neighbourhood $ 14 room_type $ 24;
+11           input id host_id name $ host_name $ neighbourhood_group $ neighbourhood $ room_type $
+12                 latitude longitude price minimum_nights number_of_reviews last_review
+13                 reviews_per_month calculated_host_listings_count availability_365;
+14           array c[*] name host_name neighbourhood_group neighbourhood room_type;
+15           do k=1 to dim(c);
+16             c[k]=translate(c[k],' ','_');
+17             if c[k]='.' then c[k]=' ';
+18           end;
+19           drop k;
+20           format last_review date9.;
+21         datalines;
+52         ;
+53         run;
+
+NOTE: The data set CLEAN.PROJECTSAMPLE has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55
+56         /* Freq Distribution */
+57
+58         proc freq data=clean.Projectsample;
+59         table neighbourhood_group room_type;
+60         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         proc freq data=clean.Projectsample;
+63         table room_type*neighbourhood_group ;
+64         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66
+67
+68
+69
+70         /* Check Missing in Categorical Variables */
+71         proc freq data=clean.Projectsample;
+72         tables _character_ /missing nocum nopercent;
+73         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         /* Replace Missing values with Not Available or Unknown */
+76
+77         data clean.Projectsample_1;
+78         set clean.Projectsample;
+79         if missing(name) then name='Not Available';
+80         if missing(host_name) then host_name= 'Unknown';
+81         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE.
+NOTE: The data set CLEAN.PROJECTSAMPLE_1 has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+82
+83         proc print data = clean.projectsample_1 n;
+84         var host_name;
+85         where host_name= 'Unknown' ;
+86         run;
+
+NOTE: There were 3 observations read from the data set CLEAN.PROJECTSAMPLE_1.
+      WHERE host_name='Unknown';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         proc print data = clean.projectsample_1 n;
+89         var name;
+90         where name= 'Not Available' ;
+91         run;
+
+NOTE: There were 3 observations read from the data set CLEAN.PROJECTSAMPLE_1.
+      WHERE name='Not Available';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93
+94         /* Creating Derived Variable*/
+95         data clean.Projectsample_1;
+96         set clean.Projectsample_1;
+97
+98         Year= year(last_review);
+99         run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE_1.
+NOTE: The data set CLEAN.PROJECTSAMPLE_1 has 30 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100
+101        proc print data= clean.projectsample_1 (obs=10);
+102        var last_review Year;
+103        run;
+
+NOTE: There were 10 observations read from the data set CLEAN.PROJECTSAMPLE_1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105        proc freq data=clean.projectsample_1 order=freq;
+106        table last_review;
+107        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        /* Correcting errors */
+110
+111        proc print data= clean.projectsample_1 (obs=10);
+112        var room_type Year;
+113        where room_type = 'Entire home/apt';
+114        run;
+
+NOTE: There were 10 observations read from the data set CLEAN.PROJECTSAMPLE_1.
+      WHERE room_type='Entire home/apt';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116        data clean.Projectsample_2;
+117        format room_type $ 24.;
+118        set clean.Projectsample_1;
+119
+120        if findc(room_type, '/apt', 'i') then
+121           room_type = 'Entire home/Apartment';
+122        run;
+
+NOTE: There were 30 observations read from the data set CLEAN.PROJECTSAMPLE_1.
+NOTE: The data set CLEAN.PROJECTSAMPLE_2 has 30 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+123
+124        proc datasets library=clean;
+125        delete projectsample_1 ;
+126        run;
+127        proc datasets library=clean;
+NOTE: 
+                       Directory
+
+       Libref             CLEAN
+       Engine             PARQUET
+       Physical Name      /tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e
+       Filename           /tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e
+
+       #    Name                             Member Type  File Size  Last Modified
+       --------------------------------------------------------------------------------
+       1    PROJECTSAMPLE                    DATA              12KB  12/12/2026 14:47:43
+       2    PROJECTSAMPLE_1                  DATA              13KB  12/12/2026 14:47:43
+       3    PROJECTSAMPLE_2                  DATA              13KB  12/12/2026 14:47:43
+
+NOTE: Deleting CLEAN.PROJECTSAMPLE_1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128        delete projectsample ;
+129        run;
+130        proc datasets library=clean;
+NOTE: 
+                       Directory
+
+       Libref             CLEAN
+       Engine             PARQUET
+       Physical Name      /tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e
+       Filename           /tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e
+
+       #    Name                             Member Type  File Size  Last Modified
+       --------------------------------------------------------------------------------
+       1    PROJECTSAMPLE                    DATA              12KB  12/12/2026 14:47:43
+       2    PROJECTSAMPLE_2                  DATA              13KB  12/12/2026 14:47:43
+
+NOTE: Deleting CLEAN.PROJECTSAMPLE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131        change projectsample_2=projectsample;
+132        run;
+133
+NOTE: 
+                       Directory
+
+       Libref             CLEAN
+       Engine             PARQUET
+       Physical Name      /tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e
+       Filename           /tmp/work/r_d522441683114d3caefe79427828a6bf/work/e3f04bab-df9f-466c-a619-c744bdc3e48e
+
+       #    Name                             Member Type  File Size  Last Modified
+       --------------------------------------------------------------------------------
+       1    PROJECTSAMPLE_2                  DATA              13KB  12/12/2026 14:47:43
+
+NOTE: Changing the name CLEAN.PROJECTSAMPLE_2 to CLEAN.PROJECTSAMPLE (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
